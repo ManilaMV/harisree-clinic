@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Page not found | Harisree Peadiatric Clinic</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg" />
+  <style>
+    body{margin:0;min-height:100vh;display:grid;place-items:center;background:#FAFBF9;color:#1E293B;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;padding:24px}
+    h1{font-size:2rem;margin:.4em 0}
+    p{color:#475569}
+    a{display:inline-block;margin-top:1rem;padding:.8em 1.5em;border-radius:999px;background:#F2876B;color:#1E293B;font-weight:700;text-decoration:none}
+    a:focus-visible{outline:3px solid #1F5E50;outline-offset:3px}
+  </style>
+</head>
+<body>
+  <main>
+    <svg width="72" height="72" viewBox="0 0 64 64" aria-hidden="true" style="margin:auto;display:block"><rect width="64" height="64" rx="16" fill="#2E7D6B"/><path d="M32 50c-1 0-2-.4-2.7-1L16 36.4C11.3 32 11 24.6 15.4 20c4.2-4.4 11-4.6 15.4-.6L32 20.5l1.2-1.1c4.4-4 11.2-3.8 15.4.6 4.4 4.6 4.1 12-.6 16.4L34.7 49c-.7.6-1.7 1-2.7 1Z" fill="#FAFBF9"/></svg>
+    <h1>Page not found</h1>
+    <p>Sorry, we couldn't find that page.</p>
+    <!-- Relative link works on both username.github.io/repo/ and custom domains -->
+    <a href="./" id="home-link">Go to the clinic home page</a>
+  </main>
+  <script>
+    // GitHub Pages serves 404.html for any missing path (e.g. /repo/a/b), where "./" would be wrong.
+    // Point the link at the site root: "/<repo>/" on github.io, "/" on a custom domain.
+    (function () {
+      var parts = location.pathname.split("/").filter(Boolean);
+      var base = /\.github\.io$/.test(location.hostname) && parts.length ? "/" + parts[0] + "/" : "/";
+      document.getElementById("home-link").setAttribute("href", base);
+    })();
+  </script>
+</body>
+</html>
