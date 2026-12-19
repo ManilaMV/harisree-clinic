@@ -46,8 +46,7 @@ window.CLINIC_DATA = {
       "[Member, Indian Academy of Pediatrics (IAP)]",
     ],
     affiliations: [
-      "[Consultant Pediatrician, Hospital name, Alathur]",
-      "[Visiting Pediatrician, Hospital name, Palakkad]",
+      "Consultant Pediatrician, Taluk Headquarters Hospital, Alathur",
     ],
   },
 
