@@ -46,7 +46,7 @@ window.CLINIC_DATA = {
       "My approach is simple: treat what is needed, avoid unnecessary medicines and tests, and help families build healthy habits that last well beyond the clinic visit.",
     ],
     credentials: [
-      "DCH (Diploma in Child Health): Government T.D. Medical College, Alappuzha",
+      "DCH: Government T.D. Medical College, Alappuzha",
       "MBBS: Government Medical College, Thrissur",
       "Member: Indian Medical Association (IMA)",
       "Member: Kerala Government Medical Officers' Association (KGMOA)",
