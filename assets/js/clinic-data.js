@@ -16,7 +16,7 @@
 window.CLINIC_DATA = {
   /* ---------------------------------------------------------------- Clinic */
   clinic: {
-    name: "Harisree Peadiatric Clinic", // ← check spelling: usually "Paediatric" or "Pediatric"
+    name: "Harisree Clinic",
     tagline: "Child Health & Vaccination Care",
     heroEyebrow: "Child specialist in Alathur, Kerala",
     heroTitle: "Gentle, expert care for your child, from the first cry to the teenage years",

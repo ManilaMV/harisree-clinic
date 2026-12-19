@@ -1,4 +1,4 @@
-# Harisree Peadiatric Clinic: Website
+# Harisree Clinic: Website
 
 A fast, accessible, mobile-friendly website for **Dr. Ajayakumar R, DCH (Pediatrics)**, built as plain HTML, CSS and JavaScript.
 There is **no build step**: what you see in this folder is exactly what GitHub Pages serves.
