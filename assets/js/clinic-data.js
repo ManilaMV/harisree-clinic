@@ -39,7 +39,7 @@ window.CLINIC_DATA = {
     photo: "./assets/img/doctor.jpg",
     photoAlt: "Portrait of Dr. Ajayakumar R, consultant pediatrician, in a light blue shirt",
     registration: "Reg. No. 23546", // medical council registration number
-    experience: "10+ years",
+    experience: "23 years",
     languages: ["Malayalam", "English"],
     philosophy: [
       "Every child is different, and so is every parent's worry. I take the time to examine carefully, listen fully and explain clearly, so you leave knowing what is happening and what to do next.",
@@ -121,7 +121,7 @@ window.CLINIC_DATA = {
   /* ----------------------------------------------------- Trust highlights */
   // icon names: award, users, shield, clock, heart, baby, syringe, stethoscope
   trust: [
-    { icon: "award", title: "10+ Years", text: "Caring for local families" },
+    { icon: "award", title: "23 Years of Experience", text: "Caring for local families" },
     { icon: "users", title: "Newborn to 18 Years", text: "One doctor as your child grows" },
     { icon: "shield", title: "IAP-Aligned Vaccines", text: "Up-to-date schedule & records" },
     { icon: "clock", title: "Same-Day Sick Visits", text: "Seen during clinic hours" },

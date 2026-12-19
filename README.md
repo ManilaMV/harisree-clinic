@@ -37,7 +37,7 @@ Open **`assets/js/clinic-data.js`** in any text editor (VS Code, Notepad, or Git
 | Doctor name, degrees, **registration number**, philosophy, **hospital affiliations** | `doctor` |
 | Phone numbers, WhatsApp number, email, address, Google Maps link | `contact` |
 | Weekly timings | `hours` (24-hour `"16:30"` format; use `closed: true` for days off) |
-| Trust badges ("10+ Years" …) | `trust` |
+| Trust badges ("23 Years of Experience" …) | `trust` |
 | Service cards | `services` |
 | Vaccination milestones + disclaimer | `vaccinations`, `vaccinationDisclaimer` |
 | Parent reviews | `testimonials` (or set `showTestimonials: false`) |
