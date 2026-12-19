@@ -34,7 +34,7 @@ window.CLINIC_DATA = {
     // photo: "./assets/img/doctor.jpg"   (portrait ~800×1000 px works best)
     photo: "./assets/img/doctor.jpg",
     photoAlt: "Portrait of Dr. Ajayakumar R, consultant pediatrician, in a light blue shirt",
-    registration: "Reg. No. [TCMC 00000]", // ← your medical council registration number
+    registration: "Reg. No. 23546", // medical council registration number
     experience: "10+ years",
     languages: ["Malayalam", "English"],
     philosophy: [
@@ -44,7 +44,8 @@ window.CLINIC_DATA = {
     credentials: [
       "DCH (Diploma in Child Health): Government T.D. Medical College, Alappuzha",
       "MBBS: Government Medical College, Thrissur",
-      "[Member, Indian Academy of Pediatrics (IAP)]",
+      "Member: Indian Medical Association (IMA)",
+      "Member: Kerala Government Medical Officers' Association (KGMOA)",
     ],
     affiliations: [
       "Consultant Pediatrician, Taluk Headquarters Hospital, Alathur",
