@@ -42,7 +42,7 @@ window.CLINIC_DATA = {
     ],
     credentials: [
       "DCH (Diploma in Child Health): Government T.D. Medical College, Alappuzha",
-      "[MBBS: Medical College name, year]",
+      "MBBS: Government Medical College, Thrissur",
       "[Member, Indian Academy of Pediatrics (IAP)]",
     ],
     affiliations: [
