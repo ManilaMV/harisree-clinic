@@ -308,7 +308,7 @@ main:focus, section:focus { outline: none; }
 .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
 .doctor-photo { position: relative; margin: 0; }
 .doctor-photo img, .photo-placeholder {
-  width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-xl);
+  width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; border-radius: var(--r-xl);
   box-shadow: var(--shadow-lg);
 }
 .photo-placeholder {

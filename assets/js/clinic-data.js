@@ -31,8 +31,8 @@ window.CLINIC_DATA = {
     role: "Consultant Pediatrician",
     // To use a real photo: put the file in assets/img/ and set e.g.
     // photo: "./assets/img/doctor.jpg"   (portrait ~800×1000 px works best)
-    photo: "",
-    photoAlt: "Portrait of Dr. Ajayakumar R, consultant pediatrician",
+    photo: "./assets/img/doctor.jpg",
+    photoAlt: "Portrait of Dr. Ajayakumar R, consultant pediatrician, in a light blue shirt",
     registration: "Reg. No. [TCMC 00000]", // ← your medical council registration number
     experience: "10+ years",
     languages: ["Malayalam", "English"],
