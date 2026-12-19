@@ -22,6 +22,10 @@ window.CLINIC_DATA = {
     heroTitle: "Gentle, expert care for your child, from the first cry to the teenage years",
     heroText:
       "Calm, unhurried consultations, clear advice for parents and IAP-aligned vaccinations, close to home in Malamalamukku.",
+    // Big image at the top of the page (portrait ~800×1000 px).
+    // Leave heroImage as "" to show the doctor's photo there instead.
+    heroImage: "./assets/img/hero-baby.jpg",
+    heroImageAlt: "A smiling baby sitting on an examination table in a bright, child-friendly clinic room",
   },
 
   /* ---------------------------------------------------------------- Doctor */

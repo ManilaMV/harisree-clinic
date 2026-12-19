@@ -179,7 +179,10 @@
 
   function renderDoctor() {
     var d = D.doctor;
-    $("#hero-photo").innerHTML = photoHTML(true);
+    var c = D.clinic;
+    $("#hero-photo").innerHTML = c.heroImage
+      ? '<img src="' + esc(c.heroImage) + '" alt="' + esc(c.heroImageAlt || "") + '" width="800" height="1000" decoding="async" fetchpriority="high" />'
+      : photoHTML(true);
     $("#doctor-photo").innerHTML = photoHTML(false) +
       '<figcaption class="photo-badge"><strong>' + esc(d.experience) + "</strong> caring for children</figcaption>";
     $("#doctor-philosophy").innerHTML = d.philosophy.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
