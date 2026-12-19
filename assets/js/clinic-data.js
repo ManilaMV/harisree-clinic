@@ -28,6 +28,7 @@ window.CLINIC_DATA = {
   doctor: {
     name: "Dr. Ajayakumar R",
     qualifications: "DCH (Pediatrics)",
+    degrees: "MBBS, DCH (Pediatrics)", // full degree line shown under the name at the top
     role: "Consultant Pediatrician",
     // To use a real photo: put the file in assets/img/ and set e.g.
     // photo: "./assets/img/doctor.jpg"   (portrait ~800×1000 px works best)

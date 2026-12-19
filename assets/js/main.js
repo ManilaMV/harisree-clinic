@@ -114,6 +114,8 @@
     doctorName: D.doctor.name,
     doctorShort: D.doctor.name + ", " + D.doctor.qualifications.split(" ")[0],
     doctorQuals: D.doctor.qualifications,
+    doctorDegrees: D.doctor.degrees || D.doctor.qualifications,
+    doctorAffiliation: (D.doctor.affiliations || [])[0] || "",
     doctorRole: D.doctor.role,
     doctorReg: D.doctor.registration,
     languages: (D.doctor.languages || []).join(", "),
@@ -136,6 +138,10 @@
   /* ---------------------------------------------------------- rendering */
   function renderBindings() {
     $$("[data-v]").forEach(function (el) { var v = V[el.getAttribute("data-v")]; if (v != null) el.textContent = v; });
+    $$("[data-hide-empty]").forEach(function (el) { el.hidden = !V[el.getAttribute("data-hide-empty")]; });
+    // Avoid repeating the role when the hospital line already starts with it
+    var heroRole = $("#hero-role");
+    if (heroRole && V.doctorAffiliation && V.doctorAffiliation.toLowerCase().indexOf(V.doctorRole.toLowerCase()) === 0) heroRole.hidden = true;
     $$("[data-v-html]").forEach(function (el) { var v = VHTML[el.getAttribute("data-v-html")]; if (v != null) el.innerHTML = v; });
     $$("[data-href]").forEach(function (el) { var v = HREF[el.getAttribute("data-href")]; if (v) el.setAttribute("href", v); });
     $("#year").textContent = new Date().getFullYear();
@@ -154,22 +160,28 @@
     }).join("");
   }
 
-  function renderDoctor() {
-    var d = D.doctor, fig = $("#doctor-photo");
-    var initials = d.name.replace(/^Dr\.?\s*/i, "").split(/\s+/).map(function (w) { return w[0]; }).join("").slice(0, 2).toUpperCase();
-    var badge = '<figcaption class="photo-badge"><strong>' + esc(d.experience) + "</strong> caring for children</figcaption>";
+  // Doctor photo (or a styled placeholder if doctor.photo is empty)
+  function photoHTML(eager) {
+    var d = D.doctor;
     if (d.photo) {
-      fig.innerHTML = '<img src="' + esc(d.photo) + '" alt="' + esc(d.photoAlt) + '" width="800" height="1000" loading="lazy" decoding="async" />' + badge;
-    } else {
-      fig.innerHTML =
-        '<div class="photo-placeholder" role="img" aria-label="Photo placeholder for ' + esc(d.name) + '">' +
-        '<svg viewBox="0 0 200 250" aria-hidden="true" focusable="false"><circle cx="100" cy="92" r="44" fill="#C9E4DA"/>' +
-        '<path d="M22 250c4-52 38-84 78-84s74 32 78 84Z" fill="#C9E4DA"/>' +
-        '<path d="M70 176c-6 22 0 40 14 46m46-46c6 22 0 40-14 46" fill="none" stroke="#2E7D6B" stroke-width="5" stroke-linecap="round"/>' +
-        '<circle cx="84" cy="224" r="7" fill="#2E7D6B"/></svg>' +
-        '<span class="photo-initials" aria-hidden="true">' + esc(initials) + "</span>" +
-        '<span class="photo-note" aria-hidden="true">Doctor photo coming soon</span></div>' + badge;
+      return '<img src="' + esc(d.photo) + '" alt="' + esc(d.photoAlt) + '" width="800" height="1000" decoding="async"' +
+        (eager ? ' fetchpriority="high"' : ' loading="lazy"') + " />";
     }
+    var initials = d.name.replace(/^Dr\.?\s*/i, "").split(/\s+/).map(function (w) { return w[0]; }).join("").slice(0, 2).toUpperCase();
+    return '<div class="photo-placeholder" role="img" aria-label="Photo placeholder for ' + esc(d.name) + '">' +
+      '<svg viewBox="0 0 200 250" aria-hidden="true" focusable="false"><circle cx="100" cy="92" r="44" fill="#C9E4DA"/>' +
+      '<path d="M22 250c4-52 38-84 78-84s74 32 78 84Z" fill="#C9E4DA"/>' +
+      '<path d="M70 176c-6 22 0 40 14 46m46-46c6 22 0 40-14 46" fill="none" stroke="#2E7D6B" stroke-width="5" stroke-linecap="round"/>' +
+      '<circle cx="84" cy="224" r="7" fill="#2E7D6B"/></svg>' +
+      '<span class="photo-initials" aria-hidden="true">' + esc(initials) + "</span>" +
+      '<span class="photo-note" aria-hidden="true">Doctor photo coming soon</span></div>';
+  }
+
+  function renderDoctor() {
+    var d = D.doctor;
+    $("#hero-photo").innerHTML = photoHTML(true);
+    $("#doctor-photo").innerHTML = photoHTML(false) +
+      '<figcaption class="photo-badge"><strong>' + esc(d.experience) + "</strong> caring for children</figcaption>";
     $("#doctor-philosophy").innerHTML = d.philosophy.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
     var li = function (x) { return "<li>" + icon("check") + "<span>" + esc(x) + "</span></li>"; };
     $("#doctor-credentials").innerHTML = d.credentials.map(li).join("");
